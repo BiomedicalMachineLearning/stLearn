@@ -42,7 +42,7 @@ def add_mask(
         Please read ST data first and try again
         """) from e
 
-    if imgpath is None or not os.path.isfile(imgpath):
+    if not os.path.isfile(imgpath):
         raise ValueError(f"No mask file at {imgpath!r}.")
     try:
         img = plt.imread(imgpath)

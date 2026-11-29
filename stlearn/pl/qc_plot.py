@@ -2,6 +2,8 @@ import numpy as np
 from anndata import AnnData
 from matplotlib import pyplot as plt
 
+from stlearn.types import CmapChoice
+
 
 def qc_plot(
     adata: AnnData,
@@ -9,7 +11,7 @@ def qc_plot(
     library_id: str | None = None,
     data_alpha: float = 0.8,
     tissue_alpha: float = 1.0,
-    cmap: str = "Spectral_r",
+    cmap: CmapChoice = "Spectral_r",
     spot_size: tuple = (5, 40),
     show_color_bar: bool = True,
     show_size_legend: bool = True,

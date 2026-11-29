@@ -6,6 +6,7 @@ from anndata import AnnData
 
 from stlearn.pl._docs import doc_spatial_base_plot, doc_subcluster_plot
 from stlearn.pl.classes import SubClusterPlot
+from stlearn.types import CmapChoice
 from stlearn.utils import _AxesSubplot, _docs_params
 
 
@@ -17,7 +18,7 @@ def subcluster_plot(
     # plotting param
     title: Optional["str"] = None,
     figsize: tuple[float, float] | None = None,
-    cmap: str = "jet",
+    cmap: CmapChoice = "jet",
     use_label: str | None = None,
     list_clusters: list | None = None,
     ax: _AxesSubplot | None = None,

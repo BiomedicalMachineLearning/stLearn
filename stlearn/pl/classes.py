@@ -28,6 +28,7 @@ from stlearn.pl.utils import (
     get_cmap,
     get_colors,
 )
+from stlearn.types import CmapChoice
 from stlearn.utils import (
     Axes,
     _AxesSubplot,
@@ -48,16 +49,13 @@ class SpatialBasePlot(Spatial):
         adata: AnnData,
         title: Optional["str"] = None,
         figsize: tuple[float, float] | None = None,
-        cmap: str = "Spectral_r",
+        cmap: CmapChoice = "Spectral_r",
         use_label: str | None = None,
         list_clusters: str | list[str] | None = None,
         ax: matplotlib.axes.Axes | None = None,
         fig: matplotlib.figure.Figure | None = None,
-        show_plot: bool = True,
         show_axis: bool = False,
         show_image: bool = True,
-        show_color_bar: bool = True,
-        color_bar_label: str = "",
         zoom_coord: tuple[float, float, float, float] | None = None,
         crop: bool = True,
         margin: float = 100,
@@ -243,7 +241,7 @@ class GenePlot(SpatialBasePlot):
         # plotting param
         title: str | None = None,
         figsize: tuple[float, float] | None = None,
-        cmap: str = "Spectral_r",
+        cmap: CmapChoice = "Spectral_r",
         use_label: str | None = None,
         list_clusters: str | list[str] | None = None,
         ax: matplotlib.axes.Axes | None = None,
@@ -397,7 +395,7 @@ class GenePlot(SpatialBasePlot):
             marker="o",
             vmin=vmin,
             vmax=vmax,
-            cmap=plt.get_cmap(self.cmap) if isinstance(self.cmap, str) else self.cmap,
+            cmap=plt.get_cmap(self.cmap),
             c=gene_values,
         )
         return plot
@@ -426,7 +424,7 @@ class GenePlot(SpatialBasePlot):
             yi,
             zi,
             range(0, int(numpy.nanmax(zi)) + self.step_size, self.step_size),
-            cmap=plt.get_cmap(self.cmap) if isinstance(self.cmap, str) else self.cmap,
+            cmap=plt.get_cmap(self.cmap),
             alpha=self.cell_alpha,
         )
         return cs
@@ -452,7 +450,7 @@ class FeaturePlot(SpatialBasePlot):
         # plotting param
         title: Optional["str"] = None,
         figsize: tuple[float, float] | None = None,
-        cmap: str = "Spectral_r",
+        cmap: CmapChoice = "Spectral_r",
         use_label: str | None = None,
         list_clusters: str | list[str] | None = None,
         ax: matplotlib.axes.Axes | None = None,
@@ -565,7 +563,7 @@ class FeaturePlot(SpatialBasePlot):
             marker="o",
             vmin=vmin,
             vmax=vmax,
-            cmap=plt.get_cmap(self.cmap) if isinstance(self.cmap, str) else self.cmap,
+            cmap=plt.get_cmap(self.cmap),
             c=feature_values,
         )
         return plot
@@ -594,7 +592,7 @@ class FeaturePlot(SpatialBasePlot):
             yi,
             zi,
             range(0, int(numpy.nanmax(zi)) + self.step_size, self.step_size),
-            cmap=plt.get_cmap(self.cmap) if isinstance(self.cmap, str) else self.cmap,
+            cmap=plt.get_cmap(self.cmap),
             alpha=self.cell_alpha,
         )
         return cs
@@ -614,7 +612,7 @@ class ClusterPlot(SpatialBasePlot):
         # plotting param
         title: Optional["str"] = None,
         figsize: tuple[float, float] | None = None,
-        cmap: str = "default",
+        cmap: CmapChoice = "default",
         use_label: str | None = None,
         list_clusters: str | list[str] | None = None,
         ax: matplotlib.axes.Axes | None = None,
@@ -913,7 +911,7 @@ class SubClusterPlot(SpatialBasePlot):
         # plotting param
         title: Optional["str"] = None,
         figsize: tuple[float, float] | None = None,
-        cmap: str = "jet",
+        cmap: CmapChoice = "jet",
         use_label: str | None = None,
         list_clusters: str | list[str] | None = None,
         ax: matplotlib.axes.Axes | None = None,
@@ -1081,7 +1079,7 @@ class CciPlot(GenePlot):
         # plotting param
         title: Optional["str"] = None,
         figsize: tuple[float, float] | None = None,
-        cmap: str = "Spectral_r",
+        cmap: CmapChoice = "Spectral_r",
         use_label: str | None = None,
         list_clusters: str | list[str] | None = None,
         ax: matplotlib.axes.Axes | None = None,
@@ -1152,7 +1150,7 @@ class LrResultPlot(GenePlot):
         use_result: Optional["str"] = "lr_sig_scores",
         title: Optional["str"] = None,
         figsize: tuple[float, float] | None = None,
-        cmap: str = "Spectral_r",
+        cmap: CmapChoice = "Spectral_r",
         list_clusters: str | list[str] | None = None,
         ax: matplotlib.axes.Axes | None = None,
         fig: matplotlib.figure.Figure | None = None,

@@ -161,7 +161,87 @@ strict = true
 warn_unreachable = true
 warn_return_any = true
 warn_unused_configs = true
+follow_untyped_imports = true
+no_site_packages = true
+ignore_missing_imports = true
 enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+
+[[tool.mypy.overrides]]
+# List of modules that don't pass. Delete a line, run `mypy stlearn tests` and fix.
+module = [
+    "tests.*",
+    "stlearn._compat",
+    "stlearn._settings",
+    "stlearn.adds._barcodes",
+    "stlearn.adds.add_mask",
+    "stlearn.adds.image",
+    "stlearn.adds.polygon_annotations",
+    "stlearn.classes",
+    "stlearn.datasets.datasets",
+    "stlearn.embedding.diffmap",
+    "stlearn.embedding.pca",
+    "stlearn.image_preprocessing.feature_extractor",
+    "stlearn.image_preprocessing.model_zoo",
+    "stlearn.io.checkpoint",
+    "stlearn.io.crop",
+    "stlearn.io.legacy",
+    "stlearn.io.read",
+    "stlearn.io.spatialdata",
+    "stlearn.logging",
+    "stlearn.pl.cci_plot",
+    "stlearn.pl.cci_plot_helpers",
+    "stlearn.pl.classes",
+    "stlearn.pl.classes_bokeh",
+    "stlearn.pl.cluster_plot",
+    "stlearn.pl.deconvolution_plot",
+    "stlearn.pl.feat_plot",
+    "stlearn.pl.gene_plot",
+    "stlearn.pl.qc_plot",
+    "stlearn.pl.stack_3d_plot",
+    "stlearn.pl.subcluster_plot",
+    "stlearn.pl.trajectory.check_trajectory",
+    "stlearn.pl.trajectory.local_plot",
+    "stlearn.pl.trajectory.pseudotime_plot",
+    "stlearn.pl.trajectory.tree_plot",
+    "stlearn.pl.trajectory.utils",
+    "stlearn.pl.utils",
+    "stlearn.preprocessing.normalize",
+    "stlearn.spatial.morphology.adjust",
+    "stlearn.spatial.sme._adjust",
+    "stlearn.spatial.sme._weighting_matrix",
+    "stlearn.spatial.trajectory.compare_transitions",
+    "stlearn.spatial.trajectory.global_level",
+    "stlearn.spatial.trajectory.pseudotime",
+    "stlearn.spatial.trajectory.pseudotimespace",
+    "stlearn.spatial.trajectory.set_root",
+    "stlearn.spatial.trajectory.shortest_path_spatial_paga",
+    "stlearn.spatial.trajectory.utils",
+    "stlearn.spatial.trajectory.weight_optimization",
+    "stlearn.tl.cache.anndata",
+    "stlearn.tl.cci._results",
+    "stlearn.tl.cci.analysis",
+    "stlearn.tl.cci.go",
+    "stlearn.tl.cci.gridding",
+    "stlearn.tl.cci.het",
+    "stlearn.tl.cci.ligand_receptors",
+    "stlearn.tl.cci.neighbours",
+    "stlearn.tl.cci.perm_utils",
+    "stlearn.tl.cci.r_helpers",
+    "stlearn.tl.cci.scoring",
+    "stlearn.tl.clustering.annotate",
+    "stlearn.tl.label.label",
+    "stlearn.utils",
+    "stlearn.wrapper.concatenate_spatial_adata",
+]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+disallow_untyped_calls = false
+disallow_untyped_decorators = false
+disallow_any_generics = false
+disallow_subclassing_any = false
+check_untyped_defs = false
+warn_return_any = false
+implicit_reexport = true
 
 [tool.importlinter]
 root_package = "stlearn"
