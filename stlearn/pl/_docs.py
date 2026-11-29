@@ -6,8 +6,8 @@ title
 figsize
     Figure size with the format (width,height).
 cmap
-    Color map to use for continous variables or discretes variables (e.g. viridis,
-    Set1,...).
+    Color map to use for continuous or discrete variables: a name (e.g. viridis,
+    Set1) or a matplotlib LinearSegmentedColormap.
 use_label
     Key for the label use in `adata.obs` (e.g. `leiden`,...).
 list_clusters

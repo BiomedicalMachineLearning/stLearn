@@ -6,6 +6,7 @@ from bokeh.plotting import show
 from stlearn.pl._docs import doc_gene_plot, doc_spatial_base_plot
 from stlearn.pl.classes import GenePlot
 from stlearn.pl.classes_bokeh import BokehGenePlot
+from stlearn.types import CmapChoice
 from stlearn.utils import _docs_params
 
 
@@ -19,7 +20,7 @@ def gene_plot(
     step_size: int | None = None,
     title: str | None = None,
     figsize: tuple[float, float] | None = None,
-    cmap: str = "Spectral_r",
+    cmap: CmapChoice = "Spectral_r",
     use_label: str | None = None,
     list_clusters: list | None = None,
     ax: matplotlib.axes.Axes | None = None,

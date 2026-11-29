@@ -30,6 +30,7 @@ from stlearn.pl.utils import (
 from ..tl.cci import LR_RESULTS
 from ..tl.cci._results import check_lr_results, lr_result
 from ..tl.cci.ligand_receptors import split_name
+from ..types import CmapChoice
 from ..utils import _docs_params
 from ._docs import doc_het_plot, doc_spatial_base_plot
 from .cci_plot_helpers import (
@@ -448,7 +449,7 @@ def lr_result_plot(
     use_result: Optional["str"] = "lr_sig_scores",
     title: str | None = None,
     figsize: tuple[float, float] | None = None,
-    cmap: str = "Spectral_r",
+    cmap: CmapChoice = "Spectral_r",
     ax: plt_axis.Axes | None = None,
     fig: matplotlib.figure.Figure | None = None,
     show_plot: bool = True,
@@ -486,7 +487,7 @@ def lr_result_plot(
         Plot title.
     figsize: tuple
         Figure size.
-    cmap: str
+    cmap: str or LinearSegmentedColormap
         Color of points.
     ax: Axes
         Axes on which to plot.
@@ -921,7 +922,7 @@ def het_plot(
     # plotting param
     title: str | None = None,
     figsize: tuple[float, float] | None = None,
-    cmap: str = "Spectral_r",
+    cmap: CmapChoice = "Spectral_r",
     use_label: str | None = None,
     list_clusters: list | None = None,
     ax: plt_axis.Axes | None = None,
@@ -1007,7 +1008,7 @@ def ccinet_plot(
     lr: str | None = None,
     pos: dict | None = None,
     return_pos: bool = False,
-    cmap: str = "default",
+    cmap: CmapChoice = "default",
     font_size: int = 12,
     node_size_exp: int = 1,
     node_size_scaler: int = 1,
@@ -1045,7 +1046,7 @@ def ccinet_plot(
         useful for input back into this function via the 'pos' parameter to get
         consistent positioning of the cell types when plotting for different LR
         pairs.
-    cmap: str
+    cmap: str or LinearSegmentedColormap
         Cmap to use when generating the cell colors, if not already specified by
         adata.uns[f'{use_label}_colors'].
     font_size: int
@@ -1199,7 +1200,7 @@ def cci_map(
     ax_or_none: plt_axis.Axes | None = None,
     show: bool = False,
     figsize_or_none: tuple | None = None,
-    cmap: str = "Spectral_r",
+    cmap: CmapChoice = "Spectral_r",
     sig_interactions: bool = True,
     title=None,
 ):
@@ -1224,7 +1225,7 @@ def cci_map(
     figsize_or_none: tuple
         (width, height), specifies the dimensions of the figure. Only relevant
         if ax=None.
-    cmap: str
+    cmap: str or LinearSegmentedColormap
         Cmap used to color the number of LR interactions.
     sig_interactions: bool
         Whether to only show significant CCIs, or all observed interactions.
@@ -1289,7 +1290,7 @@ def lr_cci_map(
     ax_or_none: plt_axis.Axes | None = None,
     figsize: tuple = (6.48, 4.8),
     show: bool = False,
-    cmap: str = "Spectral_r",
+    cmap: CmapChoice = "Spectral_r",
     square_scaler: int = 700,
     sig_interactions: bool = True,
 ):
@@ -1320,7 +1321,7 @@ def lr_cci_map(
         (width, height), only relevant if ax=None.
     show: bool
         Whether to show the plot or not, if not returns ax.
-    cmap: str
+    cmap: str or LinearSegmentedColormap
         Cmap used to color the number of LR interactions.
     square_scaler: int
         Scaler to size the squares displayed.
@@ -1407,7 +1408,7 @@ def lr_chord_plot(
     lr: str | None = None,
     min_ints: int = 2,
     n_top_ccis: int = 10,
-    cmap: str = "default",
+    cmap: CmapChoice = "default",
     sig_interactions: bool = True,
     label_size: int = 10,
     label_rotation: float = 0,
@@ -1449,7 +1450,7 @@ def lr_chord_plot(
         Minimum no. of interactions celltypes must have to be shown.
     n_top_ccis: int
         Maximum no. of CCIs to show, will take the top number of these to display.
-    cmap: str
+    cmap: str or LinearSegmentedColormap
         Cmap to use to get colors if colors not already in
         adata.uns[f'{use_label}_colors']
     sig_interactions: bool

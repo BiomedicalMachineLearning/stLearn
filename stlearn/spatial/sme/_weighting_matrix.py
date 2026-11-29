@@ -16,7 +16,7 @@ import numpy as np
 from anndata import AnnData
 from scipy import sparse
 from scipy.spatial import cKDTree
-from sklearn.linear_model import LinearRegression  # type: ignore
+from sklearn.linear_model import LinearRegression
 from tqdm import tqdm
 
 _PLATFORM = Literal["Visium", "Old_ST"]
@@ -366,4 +366,4 @@ def _fit_axis(array, image, axis: str) -> LinearRegression:
         )
     # A new estimator each call: fit() returns the estimator itself, so fitting a
     # shared one twice leaves both axes pointing at the second fit.
-    return LinearRegression().fit(x[known].reshape(-1, 1), y[known])  # type: ignore
+    return LinearRegression().fit(x[known].reshape(-1, 1), y[known])
