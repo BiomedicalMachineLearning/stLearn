@@ -102,21 +102,21 @@ def tiling(
 
 
 def _validate_inputs(
-    crop_size: int, target_size: int, img_fmt: str, quality: int
+    crop_size: int,
+    target_size: int,
+    img_fmt: str,
+    quality: int,
 ) -> None:
-
-    if not isinstance(crop_size, int) or crop_size <= 0:
+    if crop_size <= 0:
         raise ValueError("crop_size must be a positive integer")
 
-    if not isinstance(target_size, int) or target_size <= 0:
+    if target_size <= 0:
         raise ValueError("target_size must be a positive integer")
 
     if img_fmt.upper() not in ["JPEG", "PNG"]:
         raise ValueError("img_fmt must be 'JPEG' or 'PNG'")
 
-    if img_fmt.upper() == "JPEG" and (
-        not isinstance(quality, int) or not 1 <= quality <= 100
-    ):
+    if img_fmt.upper() == "JPEG" and (not 1 <= quality <= 100):
         raise ValueError("quality must be an integer between 1 and 100 for JPEG format")
 
 

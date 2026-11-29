@@ -10,6 +10,7 @@ import matplotlib
 from anndata import AnnData
 
 from stlearn.pl.classes import FeaturePlot
+from stlearn.types import CmapChoice
 
 
 # @_docs_params(spatial_base_plot=doc_spatial_base_plot, gene_plot=doc_gene_plot)
@@ -21,7 +22,7 @@ def feat_plot(
     step_size: int | None = None,
     title: Optional["str"] = None,
     figsize: tuple[float, float] | None = None,
-    cmap: str = "Spectral_r",
+    cmap: CmapChoice = "Spectral_r",
     use_label: str | None = None,
     list_clusters: list | None = None,
     ax: matplotlib.axes.Axes | None = None,

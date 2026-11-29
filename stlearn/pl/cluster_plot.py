@@ -11,6 +11,7 @@ from bokeh.plotting import show
 from stlearn.pl._docs import doc_cluster_plot, doc_spatial_base_plot
 from stlearn.pl.classes import ClusterPlot
 from stlearn.pl.classes_bokeh import BokehClusterPlot
+from stlearn.types import CmapChoice
 from stlearn.utils import _docs_params
 
 
@@ -20,7 +21,7 @@ def cluster_plot(
     # plotting param
     title: Optional["str"] = None,
     figsize: tuple[float, float] | None = None,
-    cmap: str = "default",
+    cmap: CmapChoice = "default",
     use_label: str | None = None,
     list_clusters: str | list[str] | None = None,
     ax: matplotlib.axes.Axes | None = None,

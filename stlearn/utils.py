@@ -390,13 +390,14 @@ def _cluster_labels(
         )
     if isinstance(clusters, str) or not isinstance(clusters, Iterable):
         clusters = [clusters]
-    not_strings = [cluster for cluster in clusters if not isinstance(cluster, str)]
-    if not_strings:
-        raise TypeError(
-            "Cluster labels must be strings: use "
-            f"{str(not_strings[0])!r} rather than {not_strings[0]!r}."
-        )
-    labels = [str(cluster) for cluster in clusters]
+    labels: list[str] = []
+    for cluster in clusters:
+        if not isinstance(cluster, str):
+            raise TypeError(
+                "Cluster labels must be strings: use "
+                f"{str(cluster)!r} rather than {cluster!r}."
+            )
+        labels.append(cluster)
     missing = [label for label in labels if label not in categories]
     if missing:
         raise ValueError(
