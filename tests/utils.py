@@ -50,7 +50,10 @@ def spot_table(
     n_other_genes = X.shape[1] - len(lr_genes)
     var_names = list(lr_genes) + [f"gene{i}" for i in range(n_other_genes)]
     obs = pandas.DataFrame(
-        {"imagerow": numpy.asarray(rows, float), "imagecol": numpy.asarray(cols, float)},
+        {
+            "imagerow": numpy.asarray(rows, float),
+            "imagecol": numpy.asarray(cols, float),
+        },
         index=[f"spot{i}" for i in range(len(X))],
     )
     X = numpy.asarray(X, dtype=numpy.float32)
