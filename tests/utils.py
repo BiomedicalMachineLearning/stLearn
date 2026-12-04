@@ -44,6 +44,25 @@ def scores_and_pvals(n_spots=30, seed=0):
     return scores, pvals
 
 
+def spot_table(
+    X, rows, cols, lr_genes, sparse=True, dtype=numpy.float32
+) -> anndata.AnnData:
+    n_other_genes = X.shape[1] - len(lr_genes)
+    var_names = list(lr_genes) + [f"gene{i}" for i in range(n_other_genes)]
+    obs = pandas.DataFrame(
+        {
+            "imagerow": numpy.asarray(rows, float),
+            "imagecol": numpy.asarray(cols, float),
+        },
+        index=[f"spot{i}" for i in range(len(X))],
+    )
+    X = numpy.asarray(X, dtype=numpy.float32)
+    X = numpy.asarray(X, dtype=dtype)
+    if sparse:
+        X = scipy.sparse.csr_matrix(X)
+    return anndata.AnnData(X=X, obs=obs, var=pandas.DataFrame(index=var_names))
+
+
 CCI_LRS = LRPairs.from_names(["LigA_RecA", "LigB_RecB", "LigC_RecC"], species="human")
 CELL_TYPES = numpy.array(["CT1", "CT2", "CT3"])
 
@@ -63,31 +82,17 @@ def cci_table(
     n_spots = n_side * n_side
     lr_genes = numpy.column_stack((CCI_LRS.ligands(), CCI_LRS.receptors())).ravel()
     lr_genes = lr_genes.tolist()  # each pair's ligand then receptor
-    var_names = lr_genes + [f"gene{i}" for i in range(n_other_genes)]
 
-    X = rng.poisson(0.3, size=(n_spots, len(var_names))).astype(numpy.float32)
+    X = rng.poisson(0.3, size=(n_spots, len(lr_genes) + n_other_genes))
     rows, cols = numpy.divmod(numpy.arange(n_spots), n_side)
     X[(rows < 4) & (cols < 4), :2] = 6
 
-    obs_names = [f"spot{i}" for i in range(n_spots)]
     band = numpy.minimum(rows * len(CELL_TYPES) // n_side, len(CELL_TYPES) - 1)
-    adata = anndata.AnnData(
-        X=scipy.sparse.csr_matrix(X),
-        obs=pandas.DataFrame(
-            {
-                "imagerow": rows.astype(float),
-                "imagecol": cols.astype(float),
-                "cell_type": pandas.Categorical(
-                    CELL_TYPES[band], categories=CELL_TYPES
-                ),
-            },
-            index=obs_names,
-        ),
-        var=pandas.DataFrame(index=var_names),
-    )
+    adata = spot_table(X, rows, cols, lr_genes)
+    adata.obs["cell_type"] = pandas.Categorical(CELL_TYPES[band], categories=CELL_TYPES)
     adata.obsm["spatial"] = numpy.column_stack([cols, rows]).astype(float)
     adata.uns["cell_type"] = pandas.DataFrame(
-        numpy.eye(len(CELL_TYPES))[band], index=obs_names, columns=CELL_TYPES
+        numpy.eye(len(CELL_TYPES))[band], index=adata.obs_names, columns=CELL_TYPES
     )
     adata.uns["spatial"] = {
         "synthetic": {
